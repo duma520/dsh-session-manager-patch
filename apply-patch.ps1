@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   把 dsh-session-manager 的「全选 200 上限」热修补丁重新打进 node_modules。
 .DESCRIPTION
@@ -8,7 +8,7 @@
   目标版本 0.7.8。若插件升级到新版本，先比对上游是否已改动同样的位置再决定是否套用。
 #>
 param(
-  [string]$Target = "C:\Users\duma520\.dsh\profiles\desktop\node_modules\dsh-session-manager"
+  [string]$Target = (Join-Path $env:USERPROFILE ".dsh\profiles\desktop\node_modules\dsh-session-manager")
 )
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
